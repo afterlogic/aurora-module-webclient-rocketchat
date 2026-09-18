@@ -2,7 +2,7 @@
 	<h2 class="settings_heading" data-bind="i18n: {'key': '%MODULENAME%/HEADING_SETTINGS_TAB'}"></h2>
 </div>
 
-<div class="panel_center">
+<div class="panel_center" data-test-id="settings-chat-pane">
 	<div class="fields">
 		<div class="fieldset">
 			<div class="row">
@@ -10,7 +10,7 @@
 			</div>
 			<div class="row">
 				<span class="label" data-bind="i18n: {'key': '%MODULENAME%/LABEL_CHAT_URL'}"></span>
-				<span class="value" data-bind="text: server"></span>
+				<span class="value" data-test-id="settings-chat-url" data-bind="text: server"></span>
 			</div>
 			<div class="hint" data-bind="html: credentialsHintText"></div>
 			<div class="hint" data-bind="i18n: {'key': 'COREWEBCLIENT/INFO_DEMO_MOBILE_CREDENTIALS_HTML', 'type': 'html'}, visible: bDemo"></div>
@@ -19,7 +19,7 @@
 			<br />
 			<div class="hint" data-bind="i18n: {'key': '%MODULENAME%/INFO_DOWNLOAD', 'type': 'html'}"></div>
 			<div class="hint">
-				<a class="link" href="#" target="_blank" data-bind="i18n: {'key': '%MODULENAME%/ACTION_DOWNLOAD'}, attr: {href: sDownloadLink}"></a>
+				<a class="link" data-test-id="settings-chat-download" href="#" target="_blank" data-bind="i18n: {'key': '%MODULENAME%/ACTION_DOWNLOAD'}, attr: {href: sDownloadLink}"></a>
 			</div>
 		</div>
 	</div>
