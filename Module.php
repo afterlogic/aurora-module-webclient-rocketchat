@@ -20,6 +20,7 @@ use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\MessageFormatter;
 use GuzzleHttp\Middleware;
+use Monolog\Formatter\LineFormatter;
 use Monolog\Handler\RotatingFileHandler;
 use Monolog\Logger;
 
@@ -641,6 +642,13 @@ class Module extends \Aurora\System\Module\AbstractModule
             $stack = HandlerStack::create();
             $oLogger = new Logger('rocketchat');
             $handler = new RotatingFileHandler(Api::GetLogFileDir() . 'rocketchat-log.txt');
+            // Every line starts with the same header as in the other Aurora logs
+            $handler->setFormatter(new class ('%channel%.%level_name%: %message% %context% %extra%' . "\n", null, true, true) extends LineFormatter {
+                public function format(array $record): string
+                {
+                    return \Aurora\System\Logger::getLogLineHeader('RocketChatWebclient') . ' ' . parent::format($record);
+                }
+            });
             $oLogger->pushHandler($handler);
             //set your own exception handler so that the exception caused by logging does not interrupt the logic of the main code
             $oLogger->setExceptionHandler(function ($e) {
