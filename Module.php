@@ -646,7 +646,7 @@ class Module extends \Aurora\System\Module\AbstractModule
             $handler->setFormatter(new class ('%channel%.%level_name%: %message% %context% %extra%' . "\n", null, true, true) extends LineFormatter {
                 public function format(array $record): string
                 {
-                    return \Aurora\System\Logger::getLogLineHeader('RocketChatWebclient') . ' ' . parent::format($record);
+                    return \Aurora\System\Logger::getLogLineHeader() . ' ' . parent::format($record);
                 }
             });
             $oLogger->pushHandler($handler);
